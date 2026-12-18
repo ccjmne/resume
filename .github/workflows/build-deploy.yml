@@ -20,12 +20,12 @@ jobs:
       image: archlinux:latest
 
     steps:
-      - run: pacman -Syu --noconfirm chromium diffutils ghostscript nodejs
+      - run: pacman -Syu --noconfirm chromium diffutils ghostscript
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/setup@v3
         with:
+          runtime: node@26
           cache: true
-          run_install: true
 
       - name: Verify manual hyphenation
         id: hyphenation-check
