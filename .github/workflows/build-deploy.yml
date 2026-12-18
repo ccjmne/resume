@@ -20,7 +20,7 @@ jobs:
       image: archlinux:latest
 
     steps:
-      - run: pacman -Syu --noconfirm chromium diffutils ghostscript
+      - run: pacman -Syu --noconfirm chromium diffutils
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3
         with:
@@ -36,8 +36,7 @@ jobs:
 
       - name: Compile and compress PDF
         run: |
-          OUTPUT=raw.pdf HYPHENATE=no TWOPASS=yes pnpm build
-          IN=raw.pdf OUT=${{ env.resume-file }}   pnpm ghost
+          OUTPUT=${{ env.resume-file }} HYPHENATE=no TWOPASS=yes pnpm build
 
       - uses: actions/upload-artifact@v7
         with:
