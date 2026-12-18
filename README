@@ -125,10 +125,11 @@ How-To -------------------------------------------------------------------------
         compared (with and without automatic soft-hyphenation as per
         the rules expected of the adept English speaker), and if all is
         above board, the document is generated in two passes (see the
-        TWOPASS build option) as a PDF.
+        TWOPASS build option) as a PDF and subsequently compressed to
+        acceptable levels with qpdf [7].
 
         Provided that all of the above succeeded, that resulting
-        artefact gets uploaded to a simple GitHub Pages [7] environment.
+        artefact gets uploaded to a simple GitHub Pages [8] environment.
 
 Licensing ----------------------------------------------------------------------
 
@@ -154,4 +155,5 @@ References -------------------------------------------------------------
     [4]: https://en.wikipedia.org/wiki/Soft_hyphen
     [5]: https://en.wikipedia.org/wiki/Applicant_tracking_system
     [6]: https://docs.github.com/en/actions
-    [7]: https://pages.github.com
+    [7]: https://qpdf.sourceforge.io/
+    [8]: https://pages.github.com

@@ -18,7 +18,8 @@
   "scripts": {
     "start": "HYPHENATE=yes PORT=8042 vite       --log-level info",
     "build": "BROWSER_KEEPALIVE=0     vite build --log-level warn",
-    "weave": "TWOPASS=yes pnpm build && evince dist/compressed.pdf"
+    "shave": "qpdf --object-streams=generate dist/${IN:-resume.pdf} dist/${OUT:-compressed.pdf}",
+    "weave": "TWOPASS=yes pnpm build && pnpm shave && evince dist/${OUT:-compressed.pdf}"
   },
   "dependencies": {
     "pdfjs": "^2.5.4",
