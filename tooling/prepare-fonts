@@ -1,0 +1,40 @@
+#! /bin/sh -e
+
+tmp=$(mktemp -d)
+trap 'rm -f -- "$tmp"/*; rmdir -- "$tmp"' EXIT
+
+use() {
+	name=$1; shift
+	curl -fsSL "https://fonts.google.com/download/list?family=$name" -o $tmp/response
+	sed 1d $tmp/response > $tmp/manifest
+	echo $name | sed 's/.*/\L&/' | xargs -I칸 -- \
+		curl -fsSL -o $tmp/$name-OFL.txt https://raw.githubusercontent.com/google/fonts/main/ofl/칸/OFL.txt
+	for face do
+		file=${face#*:}
+		grep -A1 "filename....static.$file" $tmp/manifest |
+			grep -o 'https://fonts.gstatic.com/[^"]*' |
+			xargs -I칸 -- curl -fsSL 칸 -o $tmp/$file
+		cat >> $tmp/_fonts.scss <<-EOF
+			@font-face {
+			  font-family:  $name;
+			  src:          url('/assets/fonts/$file') format('truetype');
+			  font-weight:  ${face%%:*};
+			  font-display: swap;
+			}
+		EOF
+	done
+}
+
+use Cinzel  400:Cinzel-Regular.ttf
+use Outfit  700:Outfit-ExtraBold.ttf
+use Raleway 400:Raleway-Regular.ttf  \
+            500:Raleway-Medium.ttf   \
+            600:Raleway-SemiBold.ttf \
+            700:Raleway-Bold.ttf     \
+            800:Raleway-ExtraBold.ttf
+
+cd $(dirname $0)/..
+mkdir -p src/assets/fonts src/scss
+mv $tmp/*.ttf $tmp/*-OFL.txt src/assets/fonts/
+mv $tmp/_fonts.scss src/scss/
+echo 'Prepared fonts, licenses, and sass manifest.'

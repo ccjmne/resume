@@ -1,29 +1,7 @@
 @use 'sass:color';
 @use 'sass:map';
 @use 'colours';
-
-@font-face {
-  font-family:  Raleway;
-  src:          url('/assets/fonts/Raleway-VariableFont_wght.ttf') format('woff');
-  // TODO: that's illegal, only a single font-weight is available per font-face, apparently
-  font-weight:  400 500 600 700 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family:  Cinzel;
-  src:          url('/assets/fonts/Cinzel-VariableFont_wght.ttf') format('woff');
-  font-weight:  400;
-  font-display: swap;
-}
-
-@font-face {
-  // For numbers in career highlights' stats
-  font-family:  Outfit;
-  src:          url('/assets/fonts/Outfit-ExtraBold.ttf') format('woff');
-  font-weight:  700;
-  font-display: swap;
-}
+@use 'fonts';
 
 body {
   color: colours.$light-fg;

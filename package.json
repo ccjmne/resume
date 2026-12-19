@@ -18,6 +18,7 @@
   "scripts": {
     "start": "HYPHENATE=yes PORT=8042 vite       --log-level info",
     "build": "BROWSER_KEEPALIVE=0     vite build --log-level warn",
+    "fonts": "tooling/prepare-fonts",
     "shave": "qpdf --object-streams=generate dist/${IN:-resume.pdf} dist/${OUT:-compressed.pdf}",
     "weave": "TWOPASS=yes pnpm build && pnpm shave && evince dist/${OUT:-compressed.pdf}"
   },
