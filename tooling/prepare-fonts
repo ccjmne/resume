@@ -1,19 +1,16 @@
 #! /bin/sh -e
 
 tmp=$(mktemp -d)
-trap 'rm -f -- "$tmp"/*; rmdir -- "$tmp"' EXIT
+trap 'rm -rf -- "$tmp"' EXIT
 
 use() {
 	name=$1; shift
-	curl -fsSL "https://fonts.google.com/download/list?family=$name" -o $tmp/response
-	sed 1d $tmp/response > $tmp/manifest
-	echo $name | sed 's/.*/\L&/' | xargs -I칸 -- \
-		curl -fsSL -o $tmp/$name-OFL.txt https://raw.githubusercontent.com/google/fonts/main/ofl/칸/OFL.txt
+	lowc=$(sed 's/.*/\L&/' <<< $name)
+	curl -fsSL https://fonts.google.com/download/list?family=$name | sed 1d           > $tmp/list
+	curl -fSsL https://raw.githubusercontent.com/google/fonts/main/ofl/$lowc/OFL.txt -o $tmp/$name-OFL.txt
 	for face do
 		file=${face#*:}
-		grep -A1 "filename....static.$file" $tmp/manifest |
-			grep -o 'https://fonts.gstatic.com/[^"]*' |
-			xargs -I칸 -- curl -fsSL 칸 -o $tmp/$file
+		curl -fsSL $(grep -FA1 $file $tmp/list | grep -o 'https://fonts.gstatic.com/[^"]*') -o $tmp/$file
 		cat >> $tmp/_fonts.scss <<-EOF
 			@font-face {
 			  font-family:  $name;
@@ -34,7 +31,6 @@ use Raleway 400:Raleway-Regular.ttf  \
             800:Raleway-ExtraBold.ttf
 
 cd $(dirname $0)/..
-mkdir -p src/assets/fonts src/scss
-mv $tmp/*.ttf $tmp/*-OFL.txt src/assets/fonts/
-mv $tmp/_fonts.scss src/scss/
-echo 'Prepared fonts, licenses, and sass manifest.'
+mv $tmp/*{.ttf,-OFL.txt} src/assets/fonts/
+mv $tmp/_fonts.scss      src/scss/
+echo 'Prepared fonts and corresponding licenses files, synced sass manifest.'
