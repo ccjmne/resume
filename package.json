@@ -1,5 +1,6 @@
 {
   "name": "resume",
+  "type": "module",
   "title": "Éric NICOLAS - Resume",
   "version": "2.1.0",
   "packageManager": "pnpm@12.30.1",

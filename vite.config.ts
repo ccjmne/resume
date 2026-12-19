@@ -5,11 +5,12 @@ import process from 'node:process'
 import { JSDOM } from 'jsdom'
 import { defineConfig, loadEnv } from 'vite'
 
-import { author, description, homepage, keywords, name, title } from './package.json'
-import renderer from './tooling/renderer-plugin'
+import manifest from './package.json' with { type: 'json' }
+import renderer from './tooling/renderer-plugin.ts'
 
-const src = resolve(__dirname, 'src')
-const dist = resolve(__dirname, 'dist')
+const { author, description, homepage, keywords, name, title } = manifest
+const src = resolve(import.meta.dirname, 'src')
+const dist = resolve(import.meta.dirname, 'dist')
 const base = preparePages()
 
 export default defineConfig(({ mode }) => {

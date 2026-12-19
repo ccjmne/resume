@@ -7,7 +7,7 @@ import { dirname, resolve } from 'node:path'
 import { mkdirp } from 'mkdirp'
 import { Document, ExternalDocument } from 'pdfjs'
 import sharp from 'sharp'
-import { withBrowser } from './shared-browser'
+import { withBrowser } from './shared-browser.ts'
 
 export interface PDFPrinterConfig {
   output:      string

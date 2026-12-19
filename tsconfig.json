@@ -10,6 +10,7 @@
       "*": ["src/*"]
     },
     "resolveJsonModule": true,
+    "rewriteRelativeImportExtensions": true,
     "typeRoots": ["src/*.d.ts", "node_modules/@types"],
     "strictNullChecks": true,
     "noImplicitAny": false,
