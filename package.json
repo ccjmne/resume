@@ -21,7 +21,7 @@
     "build": "BROWSER_KEEPALIVE=0     vite build --log-level warn",
     "fonts": "tooling/prepare-fonts",
     "shave": "qpdf --object-streams=generate dist/${IN:-resume.pdf} dist/${OUT:-compressed.pdf}",
-    "weave": "TWOPASS=yes pnpm build && pnpm shave && evince dist/${OUT:-compressed.pdf}"
+    "weave": "TWOPASS=yes pnpm build && pnpm shave && xdg-open dist/${OUT:-compressed.pdf}"
   },
   "dependencies": {
     "pdfjs": "^2.5.4",
