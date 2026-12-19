@@ -24,9 +24,9 @@ $yinmn-blue:  hsl(211deg 47% 34% / 100%);
   background-image:
     linear-gradient(
       $turn,
-      color.adjust($verdigris,  $lightness: if($bright, -15%, -25%), $alpha: -.15)   0%,
-      color.adjust($yinmn-blue, $lightness: if($bright, -05%, -15%), $alpha: -.15)  80%,
-      color.adjust($yinmn-blue, $lightness: if($bright, -15%, -25%))               100%,
+      color.adjust($verdigris,  $lightness: if(sass($bright): -15%; else: -25%), $alpha: -.15)   0%,
+      color.adjust($yinmn-blue, $lightness: if(sass($bright): -05%; else: -15%), $alpha: -.15)  80%,
+      color.adjust($yinmn-blue, $lightness: if(sass($bright): -15%; else: -25%))               100%,
     ),
     url('/assets/caustics.jpg');
 }
